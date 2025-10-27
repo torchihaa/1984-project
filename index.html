@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1984 by George Orwell</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    
+    .fade1 { animation-delay: 0.2s; }
+    .fade2 { animation-delay: 0.6s; }
+    .fade3 { animation-delay: 1s; }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <div class="logo"><h1>1984 by George Orwell</h1></div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About the Book</a>
+      <a href="author.html">About the Author</a>
+      <a href="characters.html">Characters</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="fade-in fade1">Welcome to the 1984 Project</h2>
+
+    <div style="text-align:center;">
+      <img 
+        src="https://anylang.net/sites/default/files/covers/1984_4.jpg" 
+        alt="1984 book cover" 
+        class="fade-in fade2"
+        style="max-width:80%; border-radius:10px; margin-top:10px; box-shadow:0 0 10px rgba(0,0,0,0.3);">
+    </div>
+
+    <p class="fade-in fade2" style="margin-top:20px;">
+      Welcome to my school project website dedicated to George Orwell’s timeless novel, <strong>1984</strong>.  
+      This site explores the world of Big Brother, government control, and the human struggle for truth and freedom.  
+      Here you can learn more about the book, its author, and the unforgettable characters that shaped its story.  
+      You can also share your thoughts in the <em>Reviews</em> section or take a fun <em>Quiz</em> to discover which character you are most like!
+    </p>
+
+    <p class="fade-in fade3">
+      This project was created by <strong>Viktoriia Kaditi</strong>, a student inspired by the message and power of <em>1984</em>.  
+      This book made me think about freedom, individuality, and how important it is to stand for what we believe in.  
+      I hope this website helps others understand why Orwell’s warning still matters today. 🌍
+    </p>
+
+    <button onclick="goToWiki()" class="fade-in fade3">Read more on Wikipedia</button>
+  </main>
+
+  <footer>
+    <p>📚 1984 Project Website by Viktoriia Kaditi &copy; 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

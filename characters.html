@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1984 Characters</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeInUp 1.2s ease forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade1 { animation-delay: 0.2s; }
+    .fade2 { animation-delay: 0.6s; }
+    .fade3 { animation-delay: 1s; }
+
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .character-card {
+      background: #f9f9f9;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+    .character-card:hover {
+      transform: scale(1.03);
+    }
+    .character-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .minor-characters {
+      margin-top: 40px;
+    }
+
+    .minor-characters h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .minor-characters p {
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><h1>1984 by George Orwell</h1></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About the Book</a>
+      <a href="author.html">About the Author</a>
+      <a href="characters.html" class="active">Characters</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="fade-in fade1">Main Characters</h2>
+
+    <div class="character-grid fade-in fade2">
+      <div class="character-card">
+        <img src="https://shikimori.one/uploads/poster/characters/145723/main_2x-906c0f9b3229563e3debbfbda30772b7.webp" alt="Winston Smith">
+        <h3>Winston Smith</h3>
+        <p>The main protagonist. Identification number of a Party member — 6079. He is 39 years old.  
+        Winston once had a father, mother, and younger sister, but they disappeared during the first purges of the 1950s.  
+        He lives in Oceania, London, in a small apartment within the "Victory" complex.  
+        Works at the Ministry of Truth, in the Records Department, rewriting historical documents.</p>
+      </div>
+
+      <div class="character-card">
+        <img src="https://shikimori.one/uploads/poster/characters/145724/main_2x-8f077dff1bd4f37747a073e5e95c3cbc.webp" alt="Julia">
+        <h3>Julia</h3>
+        <p>Winston’s beloved. She is 26 years old and works in the Fiction Department at the Ministry of Truth,  
+        maintaining romance novels. Julia is pragmatic, bold, and seeks personal freedom.  
+        She becomes Winston’s secret ally and lover in his rebellion against the Party.</p>
+      </div>
+
+      <div class="character-card">
+        <img src="https://shikimori.one/uploads/poster/characters/145725/main_2x-aaabb3a8d34d722b7ef6098e16cb1895.webp" alt="O'Brien">
+        <h3>O’Brien</h3>
+        <p>A member of the Inner Party. Intelligent and extremely dangerous.  
+        Pretends to be an opponent of the Party to expose traitors.  
+        In reality, he is completely loyal to Big Brother.  
+        O’Brien has been observing Winston for 7 years before betraying him.</p>
+      </div>
+
+      <div class="character-card">
+        <img src="https://shikimori.one/uploads/poster/characters/145726/main_2x-a315281ab670b47eb105c79f0295c71f.webp" alt="Big Brother">
+        <h3>Big Brother</h3>
+        <p>The mysterious and possibly fictional leader of the Party.  
+        His face is everywhere, accompanied by the slogan “Big Brother is Watching You.”  
+        He symbolizes total control, surveillance, and fear.</p>
+      </div>
+    </div>
+
+    <section class="minor-characters fade-in fade3">
+      <h2>Other Characters</h2>
+
+      <h3>Katharine</h3>
+      <p>Winston’s official wife. He could not stand her, and they no longer live together.  
+      Their marriage was based on Party duty, not love.</p>
+
+      <h3>The Parsons Family</h3>
+      <p>Neighbors of Winston in the “Victory” complex.  
+      Mr. Parsons is loyal to the Party, while Mrs. Parsons is a tired, broken woman.  
+      Their children are fanatical and cruel, trained by the Party to spy on adults — even their own parents.</p>
+
+      <h3>Syme</h3>
+      <p>Winston’s colleague and friend. Loyal to the Party and works on the Newspeak Dictionary.  
+      However, something about him was “off.” Eventually, he disappeared without a trace.</p>
+
+      <h3>Emmanuel Goldstein</h3>
+      <p>The “enemy of the people.” Possibly invented by the Party.  
+      Said to be the leader of “The Brotherhood,” a secret resistance group — though no one knows if it really exists.</p>
+
+      <h3>Mr. Charrington</h3>
+      <p>An elderly owner of an antique shop. Appears kind and supportive,  
+      but in reality, he is an agent of the Thought Police. His shop is a trap for rebels like Winston.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>📚 1984 Project Website by Viktoriia Kaditi &copy; 2025</p>
+  </footer>
+</body>
+</html>

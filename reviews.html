@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leave a Review - 1984 Project</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade1 { animation-delay: 0.2s; }
+    .fade2 { animation-delay: 0.6s; }
+    .fade3 { animation-delay: 1s; }
+    .fade4 { animation-delay: 1.4s; }
+    .fade5 { animation-delay: 1.8s; }
+
+    
+    main { max-width: 900px; }
+
+    .warning-text {
+      background: #111;
+      color: #ffdede;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      text-align: center;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .warning-text strong {
+      color: #ff4b4b;
+    }
+
+    .intimidation-img {
+      display: block;
+      margin: 15px auto;
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .review-form {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .review-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .review-item {
+      background: #f6f6f6;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .review-meta {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .no-reviews {
+      color: #777;
+      margin-top: 10px;
+    }
+
+    .stars {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .stars span {
+      margin: 0 6px;
+      cursor: pointer;
+    }
+
+    .stars span.selected {
+      color: gold;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><h1>1984 by George Orwell</h1></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About the Book</a>
+      <a href="author.html">About the Author</a>
+      <a href="characters.html">Characters</a>
+      <a href="reviews.html" class="active">Reviews</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="fade-in fade1">Leave a Review</h2>
+
+    <div class="warning-text fade-in fade2">
+      <strong>⚠️ WARNING:</strong> You are invited to share your opinion about <em>1984</em> —  
+      but remember: <strong>Big Brother is always watching you.</strong><br>
+      Every thought, every word, every comment… nothing escapes the eyes of the Party.
+    </div>
+
+    <img
+      src="https://media.istockphoto.com/id/981630990/ru/%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%B0%D1%8F/%D0%B2%D0%B8%D0%BD%D1%82%D0%B0%D0%B6-%D1%81%D1%82%D0%B0%D1%80%D1%88%D0%B8%D0%B9-%D0%B1%D1%80%D0%B0%D1%82-%D0%BD%D0%B0%D0%B1%D0%BB%D1%8E%D0%B4%D0%B0%D1%8F-%D0%B7%D0%B0-%D0%B2%D0%B0%D0%BC%D0%B8-%D1%88%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D0%B6%D0%B5-%D0%B3%D0%BB%D0%B0%D0%B7%D0%B0-%D0%BD%D0%B0%D0%B1%D0%BB%D1%8E%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B8-%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B4%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8.jpg?s=612x612&w=0&k=20&c=vwISQkcVGGpOBRGc3O6Z345otD53PLbhgctBfLbJPZk="
+      alt="Big Brother is watching you"
+      class="intimidation-img fade-in fade3"
+    >
+
+    <section class="fade-in fade3">
+      <h3>Rate the Book</h3>
+      <div class="stars" id="starRating">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+      </div>
+      <p id="ratingResult" style="text-align:center;">No rating yet.</p>
+      <p id="averageRating" style="text-align:center;">Average rating: —</p>
+      <div style="text-align:center;">
+        <button onclick="clearRating()">🧹 Clear My Rating</button>
+      </div>
+    </section>
+
+    <hr class="fade-in fade4" style="margin:20px 0;">
+    
+    <section class="fade-in fade4">
+      <h3>Post a Comment</h3>
+      <div class="review-form">
+        <input type="text" id="nickInput" placeholder="Your nickname (e.g. Prole123)" />
+        <textarea id="commentInput" rows="4" placeholder="Write your review or thoughts..." style="padding:8px; border-radius:6px; border:1px solid #ccc;"></textarea>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button onclick="addComment()">Submit Comment</button>
+          <button onclick="clearComments()">Clear All Comments</button>
+        </div>
+      </div>
+
+      <h3>Comments</h3>
+      <ul id="reviewList" class="review-list"></ul>
+      <p id="noReviews" class="no-reviews" style="display:none;">No comments yet — be the first to leave your thought.</p>
+    </section>
+  </main>
+
+  <footer class="fade-in fade5">
+    <p>📚 1984 Project Website by Viktoriia Kaditi &copy; 2025</p>
+  </footer>
+
+  <script>
+    
+    const starEls = document.querySelectorAll('#starRating span');
+    const ratingResult = document.getElementById('ratingResult');
+    const averageRatingText = document.getElementById('averageRating');
+    let allRatings = JSON.parse(localStorage.getItem('allRatings')) || [];
+    let userRating = parseInt(localStorage.getItem('userRating')) || 0;
+    let currentRating = userRating || 0;
+
+    function highlightStars(v) {
+      starEls.forEach(s => {
+        s.classList.remove('selected');
+        if (parseInt(s.dataset.value) <= v) s.classList.add('selected');
+      });
+    }
+
+    function updateAverage() {
+      if (!allRatings.length) {
+        averageRatingText.textContent = "Average rating: —";
+        return;
+      }
+      const avg = (allRatings.reduce((a,b)=>a+b,0)/allRatings.length).toFixed(1);
+      averageRatingText.textContent = `Average rating: ${avg} ⭐ (from ${allRatings.length} votes)`;
+    }
+
+    starEls.forEach(star=>{
+      star.addEventListener('mouseover',()=>highlightStars(parseInt(star.dataset.value)));
+      star.addEventListener('mouseout',()=>highlightStars(currentRating));
+      star.addEventListener('click',()=>{
+        const v=parseInt(star.dataset.value);
+        currentRating=v; userRating=v;
+        localStorage.setItem('userRating',v);
+        allRatings.push(v);
+        localStorage.setItem('allRatings',JSON.stringify(allRatings));
+        ratingResult.textContent=`Your rating: ${v} ⭐`;
+        highlightStars(v);
+        updateAverage();
+      });
+    });
+
+    function clearRating(){
+      localStorage.removeItem('userRating');
+      currentRating=0; userRating=0;
+      ratingResult.textContent="No rating yet.";
+      highlightStars(0);
+    }
+
+    
+    const reviewList=document.getElementById('reviewList');
+    const nickInput=document.getElementById('nickInput');
+    const commentInput=document.getElementById('commentInput');
+    const noReviews=document.getElementById('noReviews');
+    let comments=JSON.parse(localStorage.getItem('comments'))||[];
+
+    function renderComments(){
+      reviewList.innerHTML='';
+      if(!comments.length){noReviews.style.display='block';return;}
+      noReviews.style.display='none';
+      comments.slice().reverse().forEach(c=>{
+        const li=document.createElement('li');
+        li.className='review-item';
+        const meta=document.createElement('div');
+        meta.className='review-meta';
+        const d=new Date(c.ts);
+        meta.textContent=`${c.nick||'Anonymous'} — ${d.toLocaleString()}`;
+        const text=document.createElement('div');
+        text.textContent=c.text;
+        li.appendChild(meta);
+        li.appendChild(text);
+        reviewList.appendChild(li);
+      });
+    }
+
+    function addComment(){
+      const nick=(nickInput.value||'').trim();
+      const text=(commentInput.value||'').trim();
+      if(!text){alert('Please write a comment before submitting.');return;}
+      comments.push({nick:nick||'Anonymous',text,ts:Date.now()});
+      localStorage.setItem('comments',JSON.stringify(comments));
+      nickInput.value=''; commentInput.value='';
+      renderComments();
+    }
+    function clearComments(){
+      if(!confirm('Are you sure you want to delete all comments?'))return;
+      comments=[]; localStorage.removeItem('comments');
+      renderComments();
+    }
+
+    
+    highlightStars(currentRating);
+    if(userRating) ratingResult.textContent=`Your rating: ${userRating} ⭐`;
+    updateAverage();
+    renderComments();
+  </script>
+</body>
+</html>

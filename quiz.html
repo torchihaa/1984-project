@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz — Which 1984 Character Are You?</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    
+    main {
+      background: rgba(255, 255, 255, 0.95);
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      text-align: center;
+      color: #b71c1c;
+      font-size: 2.3rem;
+      margin-top: 0;
+      letter-spacing: 1px;
+    }
+
+    .intro {
+      background: #111;
+      color: #fff;
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 25px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .intro strong { color: #ff5252; }
+
+    .q {
+      margin-bottom: 25px;
+      padding: 15px 20px;
+      border-radius: 10px;
+      background: #fafafa;
+      border: 1px solid #ddd;
+      transition: background 0.3s;
+    }
+    .q:hover { background: #f1f1f1; }
+
+    .q p {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .options label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .options input {
+      margin-right: 10px;
+      transform: scale(1.2);
+    }
+
+    button {
+      background-color: #b71c1c;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover { background-color: #d32f2f; }
+
+    #resultBox {
+      display: none;
+      margin-top: 40px;
+      text-align: center;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.2);
+    }
+
+    #resultTitle {
+      font-family: 'Bebas Neue', sans-serif;
+      color: #b71c1c;
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    #resultText {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    #resultImg {
+      display: block;
+      width: 100%;
+      max-width: 650px;
+      margin: 0 auto;
+      border-radius: 10px;
+      box-shadow: 0 0 14px rgba(0,0,0,0.4);
+    }
+
+    .center { text-align: center; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo"><h1>1984 by George Orwell</h1></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About the Book</a>
+      <a href="author.html">About the Author</a>
+      <a href="characters.html">Characters</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="quiz.html" class="active">Quiz</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>WHICH CHARACTER ARE YOU?</h2>
+
+    <div class="intro">
+      <strong>Warning:</strong> This quiz determines where you may fit in Oceania’s social pyramid.  
+      It is written in the atmosphere of the novel: those marked as outsiders may be subject to investigation,  
+      detention, or re-education. The results are for atmosphere and entertainment only — proceed at your own risk.
+    </div>
+
+    <form id="quizForm">
+      <!-- 12 вопросов -->
+      <div class="q"><p>1) How do you feel about following Party rules?</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="obedient"> I obey without question.</label>
+          <label><input type="radio" name="q1" value="sneak"> I follow publicly but bend rules privately.</label>
+          <label><input type="radio" name="q1" value="resist"> I question and resist rules.</label>
+          <label><input type="radio" name="q1" value="ignorant"> I don't care about Party rules — life is different.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>2) What is your main priority?</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="power"> Power and order.</label>
+          <label><input type="radio" name="q2" value="comfort"> Safety and comfort.</label>
+          <label><input type="radio" name="q2" value="freedom"> Freedom and truth.</label>
+          <label><input type="radio" name="q2" value="pleasure"> Small private pleasures.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>3) How do you react to constant surveillance?</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="use"> Use it to your advantage.</label>
+          <label><input type="radio" name="q3" value="hide"> Hide your true self.</label>
+          <label><input type="radio" name="q3" value="panic"> Feel fear and panic.</label>
+          <label><input type="radio" name="q3" value="ignore"> Pretend it's normal and ignore it.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>4) What would you do with forbidden literature?</p>
+        <div class="options">
+          <label><input type="radio" name="q4" value="study"> Study it and think critically.</label>
+          <label><input type="radio" name="q4" value="trade"> Hide or trade it secretly.</label>
+          <label><input type="radio" name="q4" value="burn"> Destroy it to avoid trouble.</label>
+          <label><input type="radio" name="q4" value="share"> Share with a trusted friend.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>5) Describe your social circle.</p>
+        <div class="options">
+          <label><input type="radio" name="q5" value="party"> Mostly Party colleagues.</label>
+          <label><input type="radio" name="q5" value="secret"> A small secret few.</label>
+          <label><input type="radio" name="q5" value="prole"> Family and neighbours — everyday people.</label>
+          <label><input type="radio" name="q5" value="alone"> Mostly alone.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>6) If given power over others, what would you do?</p>
+        <div class="options">
+          <label><input type="radio" name="q6" value="take"> Take it and use it.</label>
+          <label><input type="radio" name="q6" value="refuse"> Refuse — don't want responsibility.</label>
+          <label><input type="radio" name="q6" value="pretend"> Pretend to take it while staying humane.</label>
+          <label><input type="radio" name="q6" value="secret"> Use it secretly for private ends.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>7) What frightens you most?</p>
+        <div class="options">
+          <label><input type="radio" name="q7" value="status"> Loss of power or status.</label>
+          <label><input type="radio" name="q7" value="caught"> Being discovered for a private thought.</label>
+          <label><input type="radio" name="q7" value="alone"> Being alone, without connection.</label>
+          <label><input type="radio" name="q7" value="nothing"> Nothing — I accept things as they are.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>8) How would you treat children?</p>
+        <div class="options">
+          <label><input type="radio" name="q8" value="train"> Train them to follow the Party.</label>
+          <label><input type="radio" name="q8" value="protect"> Love and protect them from Party where possible.</label>
+          <label><input type="radio" name="q8" value="let"> Let them be — they will learn.</label>
+          <label><input type="radio" name="q8" value="use"> Use them as tools for aims.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>9) If you suspected a neighbour of rebellion, what would you do?</p>
+        <div class="options">
+          <label><input type="radio" name="q9" value="report"> Report to the authorities.</label>
+          <label><input type="radio" name="q9" value="watch"> Quietly watch and gather proof.</label>
+          <label><input type="radio" name="q9" value="help"> Help them secretly if possible.</label>
+          <label><input type="radio" name="q9" value="avoid"> Avoid involvement entirely.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>10) How do you view history and truth?</p>
+        <div class="options">
+          <label><input type="radio" name="q10" value="tool"> History is a tool for power.</label>
+          <label><input type="radio" name="q10" value="sacred"> Truth is sacred and must be preserved.</label>
+          <label><input type="radio" name="q10" value="flexible"> Truth can be adjusted if needed.</label>
+          <label><input type="radio" name="q10" value="irrelevant"> It doesn't matter; live in present.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>11) If you could escape Oceania, what would you do?</p>
+        <div class="options">
+          <label><input type="radio" name="q11" value="flee"> Flee to another land immediately.</label>
+          <label><input type="radio" name="q11" value="stay"> Stay and try to change things.</label>
+          <label><input type="radio" name="q11" value="wait"> Wait for a quiet chance to disappear.</label>
+          <label><input type="radio" name="q11" value="serve"> Pretend to agree and serve the Party.</label>
+        </div>
+      </div>
+
+      <div class="q"><p>12) Which phrase fits you best?</p>
+        <div class="options">
+          <label><input type="radio" name="q12" value="loyal"> “I am loyal to the State.”</label>
+          <label><input type="radio" name="q12" value="secret"> “I keep my true thoughts hidden.”</label>
+          <label><input type="radio" name="q12" value="simple"> “Work, eat, love — that is enough.”</label>
+          <label><input type="radio" name="q12" value="manipulator"> “Knowledge is power to control others.”</label>
+        </div>
+      </div>
+
+      <div class="center">
+        <button type="button" onclick="submitQuiz()">Reveal My Place in Oceania</button>
+      </div>
+    </form>
+
+    <div id="resultBox">
+      <h3 id="resultTitle"></h3>
+      <div id="resultText"></div>
+      <img id="resultImg" src="" alt="Result image" />
+      <div class="center" style="margin-top:20px;">
+        <button onclick="resetQuiz()">Take Again</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>📚 1984 Project Website by Viktoriia Kaditi &copy; 2025</p>
+  </footer>
+
+  <script>
+    const RESULT_CONFIG = {
+      big_brother: { 
+        title: 'Big Brother', 
+        img: 'https://media.istockphoto.com/id/981630990/ru/%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%B0%D1%8F/%D0%B2%D0%B8%D0%BD%D1%82%D0%B0%D0%B6-%D1%81%D1%82%D0%B0%D1%80%D1%88%D0%B8%D0%B9-%D0%B1%D1%80%D0%B0%D1%82-%D0%BD%D0%B0%D0%B1%D0%BB%D1%8E%D0%B4%D0%B0%D1%8F-%D0%B7%D0%B0-%D0%B2%D0%B0%D0%BC%D0%B8.jpg'
+      },
+      prole: { 
+        title: 'A Prole', 
+        img: 'https://media.newyorker.com/photos/600b1c3fc2d8e97988b833af/master/pass/Rosen-1984.jpg' 
+      },
+      equatorial: { 
+        title: 'Resident of an Equatorial Country', 
+        img: 'images/outcast_poster.png' 
+      },
+      winston: { 
+        title: 'Winston Smith', 
+        img: 'https://upload.wikimedia.org/wikipedia/en/thumb/8/88/Winston_Smith.jpg/220px-Winston_Smith.jpg' 
+      },
+      julia: { 
+        title: 'Julia', 
+        img: 'https://substackcdn.com/image/fetch/f_auto,q_auto:good/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa226a29d-0fcc-47ea-ab4e-98e05344390c_3600x2411.jpeg' 
+      },
+      obrien: { 
+        title: "O'Brien", 
+        img: 'https://www.virtual-history.com/movie/photo/pr30/large/richard_burton11.jpg' 
+      },
+      charrington: { 
+        title: 'Mr. Charrington', 
+        img: 'https://noirencyclopedia.files.wordpress.com/2016/08/nineteen-eighty-four-13-the-supposedly-sympathetic-pawnbroker-charrington-proves-to-be-an-agent-of-the-thought-police.png' 
+      }
+    };
+
+    const ANSWER_MAP = {
+      q1: { obedient: 'big_brother', sneak: 'julia', resist: 'winston', ignorant: 'prole' },
+      q2: { power: 'obrien', comfort: 'prole', freedom: 'winston', pleasure: 'julia' },
+      q3: { use: 'obrien', hide: 'julia', panic: 'winston', ignore: 'prole' },
+      q4: { study: 'winston', trade: 'julia', burn: 'obrien', share: 'charrington' },
+      q5: { party: 'obrien', secret: 'julia', prole: 'prole', alone: 'charrington' },
+      q6: { take: 'obrien', refuse: 'winston', pretend: 'julia', secret: 'charrington' },
+      q7: { status: 'obrien', caught: 'winston', alone: 'julia', nothing: 'prole' },
+      q8: { train: 'obrien', protect: 'winston', let: 'prole', use: 'obrien' },
+      q9: { report: 'big_brother', watch: 'obrien', help: 'julia', avoid: 'charrington' },
+      q10: { tool: 'obrien', sacred: 'winston', flexible: 'charrington', irrelevant: 'prole' },
+      q11: { flee: 'equatorial', stay: 'winston', wait: 'charrington', serve: 'obrien' },
+      q12: { loyal: 'big_brother', secret: 'julia', simple: 'prole', manipulator: 'obrien' }
+    };
+
+    function submitQuiz() {
+      const form = document.getElementById('quizForm');
+      const data = new FormData(form);
+      let scores = {};
+
+      for (const [q, val] of data.entries()) {
+        const char = ANSWER_MAP[q][val];
+        scores[char] = (scores[char] || 0) + 1;
+      }
+
+      const topChar = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+      const res = RESULT_CONFIG[topChar];
+      document.getElementById('resultTitle').innerText = res.title;
+      document.getElementById('resultText').innerText = getCharacterText(res.title);
+      document.getElementById('resultImg').src = res.img;
+
+      form.style.display = 'none';
+      document.getElementById('resultBox').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      document.getElementById('quizForm').reset();
+      document.getElementById('quizForm').style.display = 'block';
+      document.getElementById('resultBox').style.display = 'none';
+    }
+
+    function getCharacterText(char) {
+      switch (char) {
+        case 'Big Brother': return 'You are Big Brother — the symbol of absolute control. Your will defines reality itself.';
+        case 'O\'Brien': return 'You are O’Brien — intelligent, manipulative, loyal only to power. You understand the system deeply.';
+        case 'Winston Smith': return 'You are Winston — a thinker trapped within oppression, longing for truth and memory.';
+        case 'Julia': return 'You are Julia — pragmatic, brave in small ways, seeking joy and rebellion through love.';
+        case 'A Prole': return 'You are a Prole — simple, human, and free in your ignorance. Life is yours, untouched by the Party.';
+        case 'Mr. Charrington': return 'You are Mr. Charrington — patient, deceptive, watching all while pretending to help.';
+        default: return 'You are an Outcast from Oceania — beyond Party, beyond control. Your fate is uncertain.';
+      }
+    }
+  </script>
+</body>
+</html>
